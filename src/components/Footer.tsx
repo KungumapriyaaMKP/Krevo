@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Right: Connect & Action */}
-          <div className="lg:justify-self-end flex flex-col lg:items-end lg:text-right space-y-3.5">
+          <div className="lg:justify-self-end flex flex-col items-start text-left space-y-3.5">
             <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF542B]">
               Connect
             </div>
@@ -65,14 +65,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               href={AGENCY_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-xs text-[#F4F1EC]/85 hover:text-[#DF542B] transition-colors"
+              className="inline-flex items-center gap-2.5 font-mono text-xs text-[#F4F1EC]/90 hover:text-[#DF542B] transition-colors"
             >
               <Instagram className="w-3.5 h-3.5 text-[#DF542B] shrink-0" />
               <span>{AGENCY_INFO.instagramHandle}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
-            <div className="flex items-start lg:justify-end gap-2 font-mono text-xs text-[#9B958E]">
+            <div className="flex items-start gap-2.5 font-mono text-xs text-[#9B958E]">
               <Phone className="w-3.5 h-3.5 text-[#DF542B] shrink-0 mt-0.5" />
               <div className="flex flex-col space-y-1 tabular-nums">
                 {AGENCY_INFO.phones.map((phone) => (
@@ -87,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <div className="flex items-center lg:justify-end gap-2 font-mono text-xs text-[#9B958E]">
+            <div className="flex items-center gap-2.5 font-mono text-xs text-[#9B958E]">
               <MapPin className="w-3.5 h-3.5 text-[#DF542B] shrink-0" />
               <span>{AGENCY_INFO.location}</span>
             </div>
