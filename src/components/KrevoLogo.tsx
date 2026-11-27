@@ -66,7 +66,7 @@ export const KrevoLockup: React.FC<KrevoWordmarkProps> = ({
         </div>
         {showSubtitle && (
           <span
-            className={`text-[10px] font-medium tracking-[0.16em] uppercase mt-1 ${
+            className={`font-mono text-[10px] font-medium tracking-[0.18em] uppercase mt-1 ${
               variant === 'dark' ? 'text-[#9B958E]' : 'text-[#5A5550]'
             }`}
           >
