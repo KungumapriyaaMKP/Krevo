@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background-color: #0a090a;
+  color: #f4f1ec;
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #0a090a;
+  color: #f4f1ec;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a090a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272426;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #df542b;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Subtle architectural grid lines */
+.studio-grid {
+  background-image: linear-gradient(to right, rgba(244, 241, 236, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 236, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.studio-grid-light {
+  background-image: linear-gradient(to right, rgba(26, 24, 25, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 24, 25, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.text-stroke-bone {
+  -webkit-text-stroke: 1px rgba(244, 241, 236, 0.14);
+  color: transparent;
+}
+
+@keyframes marqueeLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marqueeLoop 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marqueeLoop 30s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
