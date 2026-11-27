@@ -98,7 +98,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
         {/* Right Column: Minimal Essential Inquiry Form */}
         <div className="lg:col-span-7">
-          <div className="rounded-md border border-white/[0.08] bg-[#121112] p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-md border border-white/15 bg-[#181618] p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
+            <div className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#DF542B]/80 to-transparent" />
             {submittedRef ? (
               <div className="py-10 text-center space-y-5">
                 <div className="w-12 h-12 rounded-[4px] bg-[#DF542B]/15 border border-[#DF542B] flex items-center justify-center mx-auto text-[#DF542B]">
@@ -143,7 +144,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-xs font-medium text-[#9B958E] mb-3">
+                  <label className="block font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4F1EC] mb-3">
                     Services Needed
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -154,10 +155,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                           key={service}
                           type="button"
                           onClick={() => toggleService(service)}
-                          className={`rounded-[4px] px-3.5 py-2 text-xs font-medium transition-colors border ${
+                          className={`rounded-[4px] px-3.5 py-2 font-mono text-xs font-medium tracking-wide transition-all border ${
                             active
-                              ? 'bg-[#DF542B]/15 border-[#DF542B] text-[#F4F1EC]'
-                              : 'bg-[#0A090A]/60 border-white/10 text-[#9B958E] hover:border-white/25 hover:text-[#F4F1EC]'
+                              ? 'bg-[#DF542B] border-[#DF542B] text-white shadow-[0_6px_18px_rgba(223,84,43,0.35)]'
+                              : 'bg-white/[0.06] border-white/20 text-[#F4F1EC]/85 hover:border-white/45 hover:text-white'
                           }`}
                         >
                           {service}
@@ -169,7 +170,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="brief-name" className="block text-xs font-medium text-[#9B958E] mb-2">
+                    <label htmlFor="brief-name" className="block font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4F1EC] mb-2">
                       Your Name *
                     </label>
                     <input
@@ -179,11 +180,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-[4px] border border-white/10 bg-[#0A090A] px-4 py-2.5 text-sm text-[#F4F1EC] placeholder:text-[#5A5550] focus:border-[#DF542B] focus:outline-none transition-colors"
+                      className="w-full rounded-[4px] border border-white/20 bg-[#100F10] px-4 py-2.5 font-mono text-xs sm:text-sm text-[#F4F1EC] placeholder:text-[#A39E98] focus:border-[#DF542B] focus:bg-[#121011] focus:outline-none transition-colors"
                     />
                   </div>
                   <div>
-                    <label htmlFor="brief-contact" className="block text-xs font-medium text-[#9B958E] mb-2">
+                    <label htmlFor="brief-contact" className="block font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4F1EC] mb-2">
                       Email or Phone *
                     </label>
                     <input
@@ -193,13 +194,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       placeholder="you@company.com or +91 ..."
-                      className="w-full rounded-[4px] border border-white/10 bg-[#0A090A] px-4 py-2.5 text-sm text-[#F4F1EC] placeholder:text-[#5A5550] focus:border-[#DF542B] focus:outline-none transition-colors"
+                      className="w-full rounded-[4px] border border-white/20 bg-[#100F10] px-4 py-2.5 font-mono text-xs sm:text-sm text-[#F4F1EC] placeholder:text-[#A39E98] focus:border-[#DF542B] focus:bg-[#121011] focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="brief-notes" className="block text-xs font-medium text-[#9B958E] mb-2">
+                  <label htmlFor="brief-notes" className="block font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4F1EC] mb-2">
                     Project Brief
                   </label>
                   <textarea
@@ -208,13 +209,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Briefly share your goals or timeline..."
-                    className="w-full rounded-[4px] border border-white/10 bg-[#0A090A] px-4 py-2.5 text-sm text-[#F4F1EC] placeholder:text-[#5A5550] focus:border-[#DF542B] focus:outline-none transition-colors resize-none"
+                    className="w-full rounded-[4px] border border-white/20 bg-[#100F10] px-4 py-2.5 font-mono text-xs sm:text-sm text-[#F4F1EC] placeholder:text-[#A39E98] focus:border-[#DF542B] focus:bg-[#121011] focus:outline-none transition-colors resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#DF542B] hover:bg-[#F26438] text-white py-3 px-6 text-xs font-semibold uppercase tracking-[0.08em] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#DF542B] hover:bg-[#F26438] text-white py-3.5 px-6 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-[0_8px_24px_rgba(223,84,43,0.35)] hover:shadow-[0_10px_30px_rgba(223,84,43,0.5)]"
                 >
                   <span>Send Inquiry</span>
                   <Send className="w-3.5 h-3.5" />
