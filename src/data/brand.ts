@@ -55,6 +55,7 @@ export const AGENCY_INFO = {
   instagramHandle: '@krevo_media_',
   email: 'hello@krevomedia.com',
   phones: ['93440 34026', '82206 72838'],
+  whatsappNumber: '919344034026',
   location: 'Coimbatore',
 };
 

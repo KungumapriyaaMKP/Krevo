@@ -27,6 +27,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [contact, setContact] = useState('');
   const [notes, setNotes] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string>('');
 
   useEffect(() => {
     if (preselectedService) {
@@ -48,7 +49,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     e.preventDefault();
     if (!name.trim() || !contact.trim()) return;
     const code = `KM-${Math.floor(1000 + Math.random() * 9000)}`;
+    const servicesText =
+      selectedServices.length > 0 ? selectedServices.join(', ') : 'Digital Growth';
+    const messageLines = [
+      `Hi Krevo Media,`,
+      `Ref: ${code}`,
+      `Name: ${name.trim()}`,
+      `Contact: ${contact.trim()}`,
+      `Services: ${servicesText}`,
+      notes.trim() ? `Brief: ${notes.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const url = `https://wa.me/${AGENCY_INFO.whatsappNumber}?text=${encodeURIComponent(messageLines)}`;
+    setWhatsappUrl(url);
     setSubmittedRef(code);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -111,7 +128,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
 
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F4F1EC]">
-                  Inquiry Received
+                  Ready to Send on WhatsApp
                 </h3>
 
                 <p className="max-w-md mx-auto text-sm text-[#9B958E] leading-relaxed">
@@ -119,25 +136,34 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <span className="text-[#F4F1EC]">
                     {selectedServices.length > 0 ? selectedServices.join(', ') : 'Digital Growth'}
                   </span>{' '}
-                  has been logged.
+                  is pre-filled for WhatsApp (+91 93440 34026).
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#DF542B] hover:bg-[#F26438] text-white px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wide transition-colors"
+                  >
+                    <span>Open WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
                     href={AGENCY_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#DF542B] hover:bg-[#F26438] text-white px-5 py-2.5 text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 rounded-[4px] border border-white/20 hover:border-[#DF542B] text-[#F4F1EC] px-5 py-2.5 font-mono text-xs font-medium transition-colors"
                   >
-                    <span>Message {AGENCY_INFO.instagramHandle}</span>
+                    <span>{AGENCY_INFO.instagramHandle}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                   <button
                     type="button"
                     onClick={() => setSubmittedRef(null)}
-                    className="rounded-[4px] border border-white/15 px-5 py-2.5 text-xs font-medium text-[#F4F1EC] hover:border-white/35 transition-colors"
+                    className="rounded-[4px] border border-white/15 px-4 py-2.5 font-mono text-xs font-medium text-[#9B958E] hover:text-[#F4F1EC] hover:border-white/35 transition-colors"
                   >
-                    Edit Inquiry
+                    Edit
                   </button>
                 </div>
               </div>
