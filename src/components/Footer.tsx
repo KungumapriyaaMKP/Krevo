@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         <div className="border-t border-[#1A1819]/10 bg-[#F4F1EC]">
-          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex items-center justify-center text-center text-xs text-[#5A5550]">
+          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex items-center justify-center text-center font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#5A5550]">
             <span>© 2026 Krevo Media. Digital Marketing Agency. All rights reserved.</span>
           </div>
         </div>
